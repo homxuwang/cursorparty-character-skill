@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ReferenceTests(unittest.TestCase):
     def test_guide_roundtrip(self):
-        for base in ('fox', 'dino'):
+        for base in ('fox', 'dino', 'sheep'):
             src = ROOT / 'assets' / (base + '-views.svg')
             self.assertEqual(guides(src, base), dict.fromkeys(('front','side','back'), [1.,1.]))
             with self.assertRaises(ValueError):
@@ -29,7 +29,7 @@ class ReferenceTests(unittest.TestCase):
             browser = pw.chromium.launch(channel='chromium' if Path(pw.chromium.executable_path).exists() else 'chrome')
             page = browser.new_page()
             page.route('**/*',lambda route:route.abort())
-            for base in ('fox', 'dino'):
+            for base in ('fox', 'dino', 'sheep'):
                 files = [ROOT/'assets'/(base+'-views.svg'), ROOT/'examples'/base/'views.png']
                 urls = ['data:image/'+mime+';base64,'+base64.b64encode(p.read_bytes()).decode()
                         for mime,p in zip(['svg+xml','png'],files)]

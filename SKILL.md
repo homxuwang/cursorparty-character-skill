@@ -7,9 +7,13 @@ description: 用文字、参考图、多视角 SVG、照片、手绘或已有分
 
 默认交付一个带动作与指针的社区角色文件，用户明确要静态版时加 `--static`。把本技能所在目录记为 S，新建独立作品目录 W。原图、工程与导出分开保存。无需用户先学会写 JSON。
 
+## 官方风格 v1
+
+先读 [风格与验收标准](references/style.md)。小羊使用 assets/sheep.json，内置扩展 assets/sheep.js 会自动加载。先检查 views.png 和 24 方向 angles.png，再核对动作和指针。基准角色制作需要本地兼容工作台，已有参考图见 assets/fox-views.svg、assets/dino-views.svg、assets/sheep-views.svg。普通安装用户可直接使用仓库示例包。
+
 ## 原版风格优先
 
-狐狸、小恐龙、Cat Cursor 风格及复用已有动作引擎的任务，先读 [多视角骨架流程](references/rig.md)。以原版蓝莓狐与青团为造型基准，优先复用工作台的体积、面部绘制和物种动作。指定 CursorParty 动作引擎时同时传 --party 和 --studio。输出并检查 views.png 和 views.svg。没有对应工作台时说明限制，避免擅自换成通用圆头造型。
+狐狸、小羊、小恐龙、Cat Cursor 风格及复用已有动作引擎的任务，先读 [多视角骨架流程](references/rig.md)。以原版蓝莓狐与青团为造型基准，优先复用工作台的体积、面部绘制和物种动作。指定 CursorParty 动作引擎时同时传 --party 和 --studio。输出并检查 views.png 和 views.svg。没有对应工作台时说明限制，避免擅自换成通用圆头造型。
 
 ## 理解角色
 
@@ -21,7 +25,7 @@ description: 用文字、参考图、多视角 SVG、照片、手绘或已有分
 
 用 Python 3.9+ 和隔离环境，优先复用已有依赖。缺包时在虚拟环境执行 `python -m pip install pillow playwright`。本机有 Google Chrome 可直接用，否则执行 `python -m playwright install chromium`。以下命令将 S、W、STUDIO 替换为实际绝对路径，每次用新的输出目录。按条件选一条执行。
 
-- 有匹配骨架且能找到用户本地 CursorCat/studio 时，复制 assets/fox.json 或 dino.json 到 W，按设计改写。STUDIO 应包含 creator.js、dino.js、star.js 和 runtime/。可追加 `--hooks "$W/hooks.js"`。
+- 有匹配骨架且能找到用户本地 CursorCat/studio 时，复制 assets/fox.json、assets/sheep.json 或 assets/dino.json 到 W，按设计改写。STUDIO 应包含 creator.js、dino.js、star.js 和 runtime/。可追加 `--hooks "$W/hooks.js"`。
 
       python -B "$S/scripts/create.py" --spec "$W/design.json" --studio "$STUDIO" --out "$W/v1"
 

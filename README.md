@@ -2,7 +2,23 @@
 
 用一句话或一张参考图，在 Codex 中制作能跟着鼠标走、趴下睡觉、醒来伸懒腰的 [CursorParty](https://cursor.party) 桌面伙伴。技能会生成透明立绘、配套指针和 20 组动作，打包为一个可直接导入的 `.cursorparty` 文件。
 
-## 先试试这两个角色
+## 新角色 · 云朵
+
+小羊的卷毛跟着躯干起伏，耳朵在跑动时轻摆。睡着时会把头转向镜头，指针是一片三叶草。
+
+<img src="examples/sheep/card.png" alt="奶油色小羊云朵" width="200"> <img src="examples/sheep/pointer.png" alt="三叶草指针" width="64">
+
+[下载云朵](https://github.com/homxuwang/cursorparty-character-skill/raw/refs/heads/main/examples/sheep/sheep.cursorparty) · [动作预览](examples/sheep/preview.png) · [24 方向检查图](examples/sheep/angles.png) · [多视角 SVG](assets/sheep-views.svg) · [风格规范](references/style.md)
+
+> $cursorparty-character 以云朵为基准做一只奶油色小羊，保留可可色脸、垂耳和小蹄子，配三叶草指针。
+
+本地有兼容 Fox Lab 工作台时，可用以下命令复现角色。工作台路径由 STUDIO 指定。无需工作台即可下载上面的成品直接导入。
+
+```sh
+python -B scripts/create.py --studio "$STUDIO" --spec assets/sheep.json --out cloud --credit "homxuwang | https://github.com/homxuwang/cursorparty-character-skill | CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+```
+
+## 蓝莓狐和青团
 
 | 蓝莓狐 · 爪印指针 | 青团 · 恐龙蛋指针 |
 | :---: | :---: |
@@ -19,6 +35,8 @@
 [![青团八方向](examples/dino/views.png)](assets/dino-views.svg)
 
 [多视角制作与校准教程](references/rig.md) · [蓝莓狐 SVG](assets/fox-views.svg) · [青团 SVG](assets/dino-views.svg)
+
+[![云朵八方向](examples/sheep/views.png)](assets/sheep-views.svg)
 
 ## 安装 Skill
 

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "species": ["fox", "dino", "sheep"],
+  "sticker": "#F6F6F3",
+  "min_sticker_pixels": 24,
+  "card_extent": [95, 206],
+  "card_bottom": [150, 204],
+  "view_count": 8,
+  "direction_count": 24,
+  "min_distinct_frames": 4,
+  "action_rows": 20,
+  "anchors": {"fox": ["fur", "point", "light"], "dino": ["fur", "plate"], "sheep": ["fur", "light", "point"]}
+}

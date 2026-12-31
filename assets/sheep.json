@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "base": "sheep",
+  "name": "云朵",
+  "colors": {
+    "fur": "#FFE8BF",
+    "rim": "#B58969",
+    "point": "#67464B",
+    "nose": "#30212F",
+    "pink": "#FFAC98",
+    "eye": "#FFF9DF",
+    "light": "#FFF3D8"
+  },
+  "params": {"head": 1, "body": 1, "ear": 1, "twitch": 0.52, "nod": 0.24}
+}

@@ -84,6 +84,7 @@ def render(args):
                     'runtime/animals/mouse','dino','creator','star']:
                 script(args.studio/(file+'.js'))
             script(HERE/'reference.js')
+            if spec.get('base')=='sheep':script(HERE.parent/'assets/sheep.js')
         if args.draw:script(args.draw)
         if args.hooks:
             if not args.studio:raise ValueError('--hooks requires --studio')
@@ -93,13 +94,16 @@ def render(args):
         browser.close()
     with tempfile.TemporaryDirectory() as temp:
         w=Path(temp)
-        for k in ('card','pointer','preview','atlas','views'):
+        for k in ('card','pointer','preview','atlas','views','angles'):
             if result.get(k):(w/(k+'.png')).write_bytes(base64.b64decode(result[k]))
         if result.get('svg'):(w/'views.svg').write_text(result['svg'],encoding='utf8')
         (w/'design.json').write_text(json.dumps(result['spec'],ensure_ascii=False,indent=2),encoding='utf8')
         target=w/'character.cursorparty'
         target.write_bytes(pack(spec['name'],w/'card.png',w/'pointer.png',None if args.static else w/'atlas.png',args.credit))
         rows=check(target)
+        if args.studio:
+            from style import verify
+            verify(w,result['spec'],rows)
         if rows and min(rows)<2:raise ValueError('Static rows in animated output: '+str([i+1 for i,n in enumerate(rows) if n<2]))
         out.mkdir(parents=True,exist_ok=True)
         for p in w.iterdir():shutil.copyfile(p,out/p.name)

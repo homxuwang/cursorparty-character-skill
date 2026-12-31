@@ -143,7 +143,7 @@ async ({config,poses,mode,images,staticOnly,pixel})=>{
     }
   }
   bounds(card)
-  let views=null,svg=null
+  let views=null,svg=null,angles=null
   if(mode==='rig'){
     svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 448" width="896" height="448" data-base="'+spec.base+'">'
     const strip=canvas(896,448),guides=[]
@@ -174,6 +174,25 @@ async ({config,poses,mode,images,staticOnly,pixel})=>{
     }
     svg+='<g id="calibration" display="none" stroke="#ed5398" fill="none">'+guides.join('')+'</g></svg>'
     views=png(strip)
+    // Static turnaround for artists. Hold pose constant, rotate only the rig.
+    const sheet=canvas(6*144,4*144)
+    let zoom=Infinity
+    for(let i=0;i<24;i++){
+      scratch.clearRect(0,0,440,440)
+      scratch.save();scratch.translate(220,276)
+      selectPose(240)
+      drawRig(scratch,'idle',0,false,i*Math.PI/12)
+      scratch.restore()
+      const [l,y,r,b]=bounds(scratch)
+      zoom=Math.min(zoom,66/Math.max(220-l,r-220),101/(276-y),30/Math.max(1,b-276))
+    }
+    for(let i=0;i<24;i++){
+      sheet.save();sheet.translate(72+144*(i%6),108+144*Math.floor(i/6))
+      sheet.scale(zoom,zoom)
+      drawRig(sheet,'idle',0,false,i*Math.PI/12)
+      sheet.restore()
+    }
+    angles=png(sheet)
   }
-  return {views,svg,card:png(card),pointer:png(pointer),preview:png(preview),atlas:atlas?png(atlas):null,spec}
+  return {angles,views,svg,card:png(card),pointer:png(pointer),preview:png(preview),atlas:atlas?png(atlas):null,spec}
 }
