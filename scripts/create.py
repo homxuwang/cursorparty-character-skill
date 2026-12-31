@@ -51,6 +51,15 @@ def render(args):
     spec=json.loads(args.spec.read_text(encoding='utf8'))
     if not isinstance(spec,dict) or not isinstance(spec.get('name'),str):raise ValueError('Set name in spec')
     mode='rig' if args.studio else 'custom' if args.draw else 'sheets'
+    poses=None
+    if (args.reference or args.party) and not args.studio:
+        raise ValueError('--reference and --party require the original --studio renderer')
+    if args.reference:
+        from rig_input import guides
+        spec['guides']=guides(args.reference,spec['base'])
+    if args.party:
+        from rig_input import sample
+        poses=sample(args.party)
     images={}
     def add(k,p):
         if p.stat().st_size>32*1024*1024 or p.read_bytes()[:8]!=b'\x89PNG\r\n\x1a\n':raise ValueError(str(p)+' expected PNG')
@@ -74,17 +83,19 @@ def render(args):
                     'runtime/lib/hamster','runtime/lib/rabbit','runtime/animals/cats','runtime/animals/spiders',
                     'runtime/animals/mouse','dino','creator','star']:
                 script(args.studio/(file+'.js'))
+            script(HERE/'reference.js')
         if args.draw:script(args.draw)
         if args.hooks:
             if not args.studio:raise ValueError('--hooks requires --studio')
             script(args.hooks)
         result=page.evaluate((HERE/'atlas.js').read_text(encoding='utf8'),
-            dict(config=spec,mode=mode,images=images,staticOnly=args.static,pixel=args.pixel))
+            dict(config=spec,poses=poses,mode=mode,images=images,staticOnly=args.static,pixel=args.pixel))
         browser.close()
     with tempfile.TemporaryDirectory() as temp:
         w=Path(temp)
-        for k in ('card','pointer','preview','atlas'):
-            if result[k]:(w/(k+'.png')).write_bytes(base64.b64decode(result[k]))
+        for k in ('card','pointer','preview','atlas','views'):
+            if result.get(k):(w/(k+'.png')).write_bytes(base64.b64decode(result[k]))
+        if result.get('svg'):(w/'views.svg').write_text(result['svg'],encoding='utf8')
         (w/'design.json').write_text(json.dumps(result['spec'],ensure_ascii=False,indent=2),encoding='utf8')
         target=w/'character.cursorparty'
         target.write_bytes(pack(spec['name'],w/'card.png',w/'pointer.png',None if args.static else w/'atlas.png',args.credit))
@@ -102,6 +113,8 @@ def main():
     cli.add_argument('--out',type=Path)
     sources=cli.add_mutually_exclusive_group()
     for option in ('studio','draw','sheets'):sources.add_argument('--'+option,type=Path)
+    cli.add_argument('--party',type=Path,help='Native CursorParty clip source for --studio')
+    cli.add_argument('--reference',type=Path,help='Calibrated views.svg for --studio')
     cli.add_argument('--token',type=Path)
     cli.add_argument('--hooks',type=Path)
     cli.add_argument('--credit',default='')

@@ -1,4 +1,4 @@
 interface:
   display_name: "CursorParty 角色工坊"
-  short_description: "用文字或参考图生成带动作和专属指针的 CursorParty 桌面伙伴"
+  short_description: "从文字或多视角参考图制作保留物种动作的 CursorParty 桌面伙伴"
   default_prompt: "请使用 $cursorparty-character，根据我的文字或参考图制作角色，交付可导入的 .cursorparty 文件和动作预览。"

@@ -1,5 +1,5 @@
 // Shared sampler. All coordinates are relative to a fixed ground point.
-async ({config,mode,images,staticOnly,pixel})=>{
+async ({config,poses,mode,images,staticOnly,pixel})=>{
   const rows=['idle','walk','run','sit','loading','lieDown','sleep','wake','pawLeft','pawRight',
     'pawBoth','spinFall','purr360','stretch','meow','roll','jump','idle','walk','run']
   function canvas(w,h=w){
@@ -16,10 +16,12 @@ async ({config,mode,images,staticOnly,pixel})=>{
   const preview=canvas(12*80,staticOnly?80:10*80)
   preview.fillStyle='#eeedf6';preview.fillRect(0,0,960,800)
   const rects=[]
-  let spec=config
+  let spec=config,selectPose=()=>{}
   if(mode==='rig'){
     const hooks=typeof studioHooks==='object'?studioHooks:(config.star?starHooks:{})
-    spec=PetStudio.use(config,hooks)
+    spec=PetStudio.use(config,calibratedHooks(hooks,config.guides))
+    if(poses)selectPose=mountMotion(poses)
+    if(config.guides)spec.guides=config.guides
     spec.star=!!config.star
   }
   const theme=spec.colors||{}
@@ -49,8 +51,7 @@ async ({config,mode,images,staticOnly,pixel})=>{
     }
   }
   token()
-  function drawRig(g,name,t,back){
-    const angle=back?-2.38:.79
+  function drawRig(g,name,t,back,angle=back?-2.38:.79){
     let pose
     if(name==='jump'){
       // Bend to store weight, extend, tuck paws, then compress on landing.
@@ -66,6 +67,7 @@ async ({config,mode,images,staticOnly,pixel})=>{
     }else pose=PetStudio.sample(name,t,angle)
     if(typeof alterPose==='function')alterPose(pose,{name,t,back},spec)
     PetStudio.draw(g,pose,{scale:1,shadow:false,fx:false})
+    return pose
   }
   function artSheet(g,row,col){
     const img=art['sheet'+(1+Math.floor(row/4))]
@@ -101,7 +103,9 @@ async ({config,mode,images,staticOnly,pixel})=>{
     const row=Math.floor(i/12),col=i%12,back=row>=17,name=rows[row]
     const t=col/(['lieDown','wake','jump','spinFall'].includes(name)?11:12)
     scratch.clearRect(0,0,440,440);scratch.save();scratch.translate(220,276)
-    if(mode==='rig')drawRig(scratch,name,t,back)
+    selectPose(i)
+    if(i>=240)drawRig(scratch,'idle',0,false,(i-240)*Math.PI/4)
+    else if(mode==='rig')drawRig(scratch,name,t,back)
     else drawPet(scratch,{row,col,back,name,t,phase:t*Math.PI*2},spec)
     scratch.restore()
   }
@@ -139,5 +143,37 @@ async ({config,mode,images,staticOnly,pixel})=>{
     }
   }
   bounds(card)
-  return {card:png(card),pointer:png(pointer),preview:png(preview),atlas:atlas?png(atlas):null,spec}
+  let views=null,svg=null
+  if(mode==='rig'){
+    svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 448" width="896" height="448" data-base="'+spec.base+'">'
+    const strip=canvas(896,448),guides=[]
+    let k=scale
+    for(let i=0;i<8;i++){
+      sample(240+i)
+      const [l,y,r,b]=bounds(scratch)
+      k=Math.min(k,103/Math.max(220-l,r-220),155/(276-y),46/Math.max(1,b-276))
+    }
+    for(let i=0;i<8;i++){
+      selectPose(240+i)
+      strip.save();strip.translate((i%4)*224+112,Math.floor(i/4)*224+168);strip.scale(k,k)
+      let pose
+      svg+=recordView(strip,i,g=>{pose=drawRig(g,'idle',0,false,i*Math.PI/4)})
+      if([0,2,4].includes(i)){
+        const rig=CatRig.solve(pose),model=CatRig.ANIMALS.studio
+        const center=CatRig.project(i===4?rig.pelvis:rig.head)
+        const {x,y}=strip.getTransform().transformPoint(center)
+        const name=['front','side','back'][i/2]
+        const [a,b]=spec.guides?.[name]||[1,1]
+        const [w,h,d]=model.dim.skull
+        const rx=k*(i===4?model.body.pelvis[0]:model.head*(i===0?w:d))
+        const ry=k*(i===4?model.body.pelvis[1]:model.head*h)
+        guides.push('<ellipse id="measure-'+name+'" cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+
+          '" data-rx="'+rx/a+'" data-ry="'+ry/b+'"/>')
+      }
+      strip.restore()
+    }
+    svg+='<g id="calibration" display="none" stroke="#ed5398" fill="none">'+guides.join('')+'</g></svg>'
+    views=png(strip)
+  }
+  return {views,svg,card:png(card),pointer:png(pointer),preview:png(preview),atlas:atlas?png(atlas):null,spec}
 }

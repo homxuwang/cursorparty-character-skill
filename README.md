@@ -11,6 +11,15 @@
 
 在 CursorParty 配置中心点击 **＋ 导入**，选择下载的角色包，在「社区」启用。指针选择「跟随角色」即可使用配套图案。体验成品无需安装 Codex 或 Python。
 
+## 同一只角色，八个朝向
+
+八个角度均由同一套骨架、体积和物种绘制代码生成。点击查看可缩放的 SVG。正面、侧面和背面各有一个隐藏的校准椭圆，可调节头骨与躯干比例。
+
+[![蓝莓狐八方向](examples/fox/views.png)](assets/fox-views.svg)
+[![青团八方向](examples/dino/views.png)](assets/dino-views.svg)
+
+[多视角制作与校准教程](references/rig.md) · [蓝莓狐 SVG](assets/fox-views.svg) · [青团 SVG](assets/dino-views.svg)
+
 ## 安装 Skill
 
 在终端中执行以下命令。已有同名技能时请先备份本地改动。
@@ -51,6 +60,7 @@ git clone https://github.com/homxuwang/cursorparty-character.git "$HOME/.codex/s
 
 Codex 负责理解描述和参考图，编写角色参数、绘制脚本或准备分镜。导出工具把每个动作采样为 12 个帧位，按 20 行排列成透明图集。CursorParty 负责播放和镜像。角色包内只有图片和说明。
 
+- **原版造型**　有兼容 Fox Lab 时使用 `--studio`，用 `--reference assets/fox-views.svg` 或对应物种的 SVG 校准。另有 CursorParty 私有源码时可追加 `--party` 复用客户端基础动作。两种方式共用原版物种绘制器。八视角用于制作和检查，导入后按社区图集播放。
 - **独立绘制**　仓库自带可修改的 [Canvas 角色模板](assets/sprout.js)，无需 Fox Lab。下方命令可独立测试导出流程。
 - **已有工作台**　蓝莓狐和青团的展示包使用本地 Fox Lab 渲染。仓库提供参数和成品，不包含该运行时。精确复现需要兼容的本地工作台，独立绘制的效果会有差异。
 - **手绘素材**　可按[分镜表](references/poses.md)准备透明立绘和五组动作图。只有一张图时，可请 Codex 补画动作或生成静态版。重绘复杂原画需要可用的图像生成工具。
@@ -64,7 +74,7 @@ python -B scripts/create.py --spec assets/sprout.json --draw assets/sprout.js --
 python -B scripts/create.py --check output/character.cursorparty
 ```
 
-[技能说明](SKILL.md) · [狐狸与恐龙的制作过程](references/design.md) · [文件格式](references/FORMAT.md) · [CursorParty 源码](https://github.com/homxuwang/CursorParty)
+[技能说明](SKILL.md) · [狐狸与恐龙的制作过程](references/design.md) · [文件格式](references/FORMAT.md)
 
 ## 作者与署名
 

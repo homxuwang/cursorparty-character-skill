@@ -1,11 +1,15 @@
 ---
 name: cursorparty-character
-description: 用文字描述、参考图、照片、手绘或已有分镜创作 CursorParty 桌面伙伴，生成可导入的 .cursorparty 文件、动作图集、预览和配套指针。适用于“做一只像蓝莓狐那样会跑的小狼”“按图做 CursorParty 角色”“继续做青团的动作”“打包或检查 .cursorparty”等请求。普通图片编辑、ChatGPT 宠物和仅修改客户端代码不适用。
+description: 用文字、参考图、多视角 SVG、照片、手绘或已有分镜，复用动作引擎和物种骨架创作 CursorParty 桌面伙伴，生成可导入的 .cursorparty 文件、动作图集、预览和配套指针。适用于“做一只像蓝莓狐那样会跑的小狼”“按图做 CursorParty 角色”“继续做青团的动作”“打包或检查 .cursorparty”等请求。普通图片编辑、ChatGPT 宠物和仅修改客户端代码不适用。
 ---
 
 # CursorParty 角色工坊
 
 默认交付一个带动作与指针的社区角色文件，用户明确要静态版时加 `--static`。把本技能所在目录记为 S，新建独立作品目录 W。原图、工程与导出分开保存。无需用户先学会写 JSON。
+
+## 原版风格优先
+
+狐狸、小恐龙、Cat Cursor 风格及复用已有动作引擎的任务，先读 [多视角骨架流程](references/rig.md)。以原版蓝莓狐与青团为造型基准，优先复用工作台的体积、面部绘制和物种动作。指定 CursorParty 动作引擎时同时传 --party 和 --studio。输出并检查 views.png 和 views.svg。没有对应工作台时说明限制，避免擅自换成通用圆头造型。
 
 ## 理解角色
 
@@ -21,7 +25,7 @@ description: 用文字描述、参考图、照片、手绘或已有分镜创作 
 
       python -B "$S/scripts/create.py" --spec "$W/design.json" --studio "$STUDIO" --out "$W/v1"
 
-- 无工作台或需要新体型时，复制 assets/sprout.json 和 sprout.js 到 W，重写形状、配色、动作与指针。保留采样接口。不要把示例直接当成新角色交付。
+- 明确要独立绘制或新体型时，复制 assets/sprout.json 和 sprout.js 到 W，重写形状、配色、动作与指针。保留采样接口。不要把示例直接当成新角色交付。
 
       python -B "$S/scripts/create.py" --spec "$W/design.json" --draw "$W/sprout.js" --out "$W/v1"
 
