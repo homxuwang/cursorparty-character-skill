@@ -7,7 +7,7 @@
 | 蓝莓狐 · 爪印指针 | 青团 · 恐龙蛋指针 |
 | :---: | :---: |
 | <img src="examples/fox/card.png" width="188" alt="蓝紫色小狐狸，奶油色尾尖"><img src="examples/fox/pointer.png" width="44" alt="爪印"> | <img src="examples/dino/card.png" width="188" alt="薄荷绿小剑龙，珊瑚色背板"><img src="examples/dino/pointer.png" width="44" alt="恐龙蛋"> |
-| [下载蓝莓狐](https://github.com/homxuwang/cursorparty-character/raw/refs/heads/main/examples/fox/fox.cursorparty) · [查看动作](examples/fox/preview.png) · [设计参数](assets/fox.json) | [下载青团](https://github.com/homxuwang/cursorparty-character/raw/refs/heads/main/examples/dino/dino.cursorparty) · [查看动作](examples/dino/preview.png) · [设计参数](assets/dino.json) |
+| [下载蓝莓狐](https://github.com/homxuwang/cursorparty-character-skill/raw/refs/heads/main/examples/fox/fox.cursorparty) · [查看动作](examples/fox/preview.png) · [设计参数](assets/fox.json) | [下载青团](https://github.com/homxuwang/cursorparty-character-skill/raw/refs/heads/main/examples/dino/dino.cursorparty) · [查看动作](examples/dino/preview.png) · [设计参数](assets/dino.json) |
 
 在 CursorParty 配置中心点击 **＋ 导入**，选择下载的角色包，在「社区」启用。指针选择「跟随角色」即可使用配套图案。体验成品无需安装 Codex 或 Python。
 
@@ -25,10 +25,10 @@
 在终端中执行以下命令。已有同名技能时请先备份本地改动。
 
 ```sh
-git clone https://github.com/homxuwang/cursorparty-character.git "$HOME/.codex/skills/cursorparty-character"
+git clone https://github.com/homxuwang/cursorparty-character-skill.git "$HOME/.codex/skills/cursorparty-character"
 ```
 
-也可以[下载 ZIP](https://github.com/homxuwang/cursorparty-character/archive/refs/heads/main.zip)，解压后将包含 `SKILL.md` 的目录改名为 `cursorparty-character`，放进用户主目录的 `.codex/skills/`。重新打开 Codex，在新对话中输入 `$cursorparty-character`。
+也可以[下载 ZIP](https://github.com/homxuwang/cursorparty-character-skill/archive/refs/heads/main.zip)，解压后将包含 `SKILL.md` 的目录改名为 `cursorparty-character`，放进用户主目录的 `.codex/skills/`。重新打开 Codex，在新对话中输入 `$cursorparty-character`。
 
 ## 两种创作方式
 
@@ -86,4 +86,4 @@ python -B scripts/create.py --check output/character.cursorparty
 
 署名示例
 
-> 蓝莓狐 © 2026 [homxuwang](https://github.com/homxuwang/cursorparty-character)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，本次修改了毛色和指针。
+> 蓝莓狐 © 2026 [homxuwang](https://github.com/homxuwang/cursorparty-character-skill)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，本次修改了毛色和指针。
