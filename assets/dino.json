@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "青团",
+  "base": "dino",
+  "colors": {
+    "plate": "#FF855C",
+    "spot": "#208C78",
+    "fur": "#56BF99",
+    "light": "#FFF0BB",
+    "eye": "#FFFAE7",
+    "rim": "#207969",
+    "pink": "#FFAD89",
+    "nose": "#255448"
+  },
+  "params": {
+    "head": 1,
+    "body": 1,
+    "crest": 1,
+    "tail": 1,
+    "sway": 1,
+    "nod": 0,
+    "speed": 1
+  },
+  "star": false
+}
